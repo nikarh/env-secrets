@@ -4,6 +4,26 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.8] - 2026-12-04
+### Details
+#### Changed
+- Create releases from main by @nikarh
+- Drop stale webpki clarify and unused BSD-3-Clause by @nikarh
+- Bump the cargo-minor-patch group with 6 updates (#24) by @dependabot[bot] in #24
+- Bump the cargo-minor-patch group with 3 updates (#25) by @dependabot[bot] in #25
+- Give create-github-app-token the app's client ID (#26) by @nikarh in #26
+- Give GITHUB_TOKEN read-only permissions in check and release by @nikarh
+- Build on macos-15, the macos-14 runner image is retired by @nikarh
+- Bump the cargo-minor-patch group with 10 updates (#27) by @dependabot[bot] in #27
+- Bump the cargo-minor-patch group with 6 updates (#28) by @dependabot[bot] in #28
+- Bump the cargo-minor-patch group with 8 updates (#29) by @dependabot[bot] in #29
+- Bump the cargo-minor-patch group with 10 updates (#30) by @dependabot[bot] in #30
+
+#### Fixed
+- Bump ctutils, ignore unmaintained zbus crates by @nikarh
+- Update the Rust dependencies, drop yanked pin-project-lite sha2 by @nikarh
+
+
 ## [0.0.7] - 2026-10-14
 ### Details
 #### Changed
