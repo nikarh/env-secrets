@@ -1,7 +1,7 @@
 # 🔑 env-secrets
 
 [![MIT/Apache 2.0](https://img.shields.io/badge/license-MIT%2FApache-blue.svg)](https://github.com/nikarh/env-secrets#license)
-[![GitHub Workflow Status (with event)](https://img.shields.io/github/actions/workflow/status/nikarh/env-secrets/main.yml)](https://github.com/nikarh/env-secrets/actions/workflows/main.yml)
+[![GitHub Workflow Status (with event)](https://img.shields.io/github/actions/workflow/status/nikarh/env-secrets/ci.yml)](https://github.com/nikarh/env-secrets/actions/workflows/ci.yml)
 [![Current Release](https://img.shields.io/github/release/nikarh/env-secrets.svg)](https://github.com/nikarh/env-secrets/releases)
 [![Release RSS Feed](https://img.shields.io/badge/rss-releases-ffa500?logo=rss)](https://github.com/nikarh/env-secrets/releases.atom)
 [![Main Commits RSS Feed](https://img.shields.io/badge/rss-commits-ffa500?logo=rss)](https://github.com/nikarh/env-secrets/commits/main.atom)
@@ -11,6 +11,25 @@ Env-secrets is a simple CLI tool that allows setting secrets as environment vari
 ## Motivation
 
 Sometimes one has to work on the development of services that are configured via environment variables, and some of those environment variables are secrets, such as passwords and encryption keys. Storing secrets unencrypted on disk in `.env` files (even with full disk encryption) is generally a bad idea. This project aims to partially solve this problem by providing a way to store such env variables in the keyring ([DBUS Secret Service API] provider on Linux, or [Keychain] on Mac OS), and an interface to run your service providing these secrets via env to the subprocess.
+
+## Installation
+
+Every [release](https://github.com/nikarh/env-secrets/releases) has an archive with the binary for each supported
+platform, and the `latest` pre-release has the newest build of `main`. `SHA256SUMS.asc` signs the checksums of the
+files:
+
+```sh
+target=x86_64-unknown-linux-musl # or aarch64-unknown-linux-musl, x86_64-apple-darwin, aarch64-apple-darwin, ...
+base=https://github.com/nikarh/env-secrets/releases/latest/download
+curl -fL -O "$base/env-secrets-$target.tar.gz" -O "$base/SHA256SUMS" -O "$base/SHA256SUMS.asc"
+curl -fL https://raw.githubusercontent.com/nikarh/env-secrets/main/docs/signing-key.asc | gpg --import
+gpg --verify SHA256SUMS.asc SHA256SUMS
+grep " env-secrets-$target.tar.gz$" SHA256SUMS | shasum -a 256 --check # or sha256sum --check
+tar -xzf "env-secrets-$target.tar.gz" env-secrets
+```
+
+The signing key is "env-secrets releases", `1AB5D94D247B77FFB037A897437207ED84F21A21`. With Rust installed,
+`cargo install --git https://github.com/nikarh/env-secrets` builds it from source instead.
 
 ## Usage
 

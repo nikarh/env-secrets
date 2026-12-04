@@ -6,7 +6,6 @@ edition = "2021"
 authors = ["Nikolay Arhipov <n@arhipov.net>"]
 keywords = ["environment", "secrets", "secret-service", "password", "keychain"]
 description = "A CLI tool to set env variables from a keyring"
-homepage = "https://github.com/nikarh/env-secrets.git"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/nikarh/env-secrets.git"
 

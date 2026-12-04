@@ -4,7 +4,8 @@ use anyhow::bail;
 use clap::{Args, Parser, Subcommand};
 
 #[derive(Parser, Debug)]
-#[command(about, version)]
+// The version is Cargo.toml's, with `ENV_SECRETS_VERSION_SUFFIX` at build time (see build.rs).
+#[command(about, version = env!("ENV_SECRETS_VERSION"))]
 struct App {
     #[command(subcommand)]
     pub cmd: Cmd,
