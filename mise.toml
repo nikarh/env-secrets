@@ -1,0 +1,37 @@
+# Development tools and tasks. Rust itself comes from rust-toolchain.toml.
+[tools]
+git-cliff = "2.14.2"
+cargo-deny = "0.20.2"
+
+[tasks.fmt]
+description = "Format the code"
+run = "cargo fmt --all"
+
+[tasks.lint]
+description = "rustfmt check and clippy"
+run = ["cargo fmt --all --check", "cargo clippy --locked --all-targets"]
+
+[tasks.test]
+description = "Run the tests"
+run = "cargo test --locked"
+
+[tasks.deny]
+description = "Audit dependencies: advisories, licenses, duplicates, sources"
+run = "cargo deny check"
+
+[tasks.ci]
+description = "What CI's check jobs run: lint, tests, and that every action is pinned and allowed"
+depends = ["lint", "test"]
+run = "scripts/check-actions.sh"
+
+[tasks.check]
+description = "Everything CI checks"
+depends = ["ci", "deny"]
+
+[tasks.build]
+description = "Release build"
+run = "cargo build --locked --release"
+
+[tasks.changelog]
+description = "Regenerate CHANGELOG.md from the commits"
+run = "git cliff --offline -o CHANGELOG.md"
