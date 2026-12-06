@@ -68,13 +68,13 @@ jobs:
         run: |
           rustup toolchain install
           rustup target add ${{ matrix.target }}
-      # The build:linux task installs zig and cargo-zigbuild (mise.toml).
+      # cargo-auditable embeds the list of crates in the binary, for `cargo audit bin` and SBOM scanners. The
+      # build:linux task installs zig and cargo-zigbuild itself (mise.toml).
       - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
-        if: matrix.linux
         with:
-          install: false
+          install_args: github:rust-secure-code/cargo-auditable
       # Also checks it links only glibc's libraries and needs no symbol newer than GLIBC_2.28
-      # (scripts/check-glibc.sh).
+      # (scripts/check-glibc.sh), and that it has its dependency list (scripts/check-auditable.sh).
       - name: Build (Linux, glibc 2.28)
         if: matrix.linux
         env:
@@ -84,7 +84,10 @@ jobs:
         if: ${{ !matrix.linux }}
         env:
           ENV_SECRETS_VERSION_SUFFIX: ${{ inputs.version-suffix }}
-        run: cargo build --locked --release --target ${{ matrix.target }}
+        run: |
+          set -euo pipefail
+          cargo auditable build --locked --release --target ${{ matrix.target }}
+          scripts/check-auditable.sh target/${{ matrix.target }}/release/env-secrets
       # Runs on its own architecture; the x86_64 macOS build runs under Rosetta.
       - name: Check it runs
         run: target/${{ matrix.target }}/release/env-secrets --version
@@ -102,6 +105,11 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     environment: release
+    permissions:
+      contents: read
+      # Signed attestations (Sigstore, through GitHub's OIDC token) of the release archives.
+      id-token: write
+      attestations: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -110,7 +118,12 @@ jobs:
         with:
           pattern: bin-*
           path: bin
-      # env-secrets-<platform>.tar.gz for each build, from bin/bin-<platform>/env-secrets.
+      # Syft, for the archives' SBOMs.
+      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+        with:
+          install_args: syft
+      # env-secrets-<platform>.tar.gz for each build, from bin/bin-<platform>/env-secrets, and its SBOM,
+      # env-secrets-<platform>.tar.gz.spdx.json.
       - name: Archive
         run: |
           set -euo pipefail
@@ -118,7 +131,33 @@ jobs:
             scripts/archive.sh "${dir#bin/bin-}" "$dir/env-secrets"
           done
           mkdir release
-          mv out/*.tar.gz release/
+          mv out/*.tar.gz out/*.tar.gz.spdx.json release/
+      # Signed with GitHub's Sigstore identity of this workflow: `gh attestation verify` checks an archive was built
+      # here. Provenance of the archives (one attestation, every archive a subject) and the SBOM of each.
+      - name: Attest the provenance of the archives
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: release/*.tar.gz
+      - name: Attest the SBOM of env-secrets-x86_64-linux-gnu.tar.gz
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: release/env-secrets-x86_64-linux-gnu.tar.gz
+          sbom-path: release/env-secrets-x86_64-linux-gnu.tar.gz.spdx.json
+      - name: Attest the SBOM of env-secrets-aarch64-linux-gnu.tar.gz
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: release/env-secrets-aarch64-linux-gnu.tar.gz
+          sbom-path: release/env-secrets-aarch64-linux-gnu.tar.gz.spdx.json
+      - name: Attest the SBOM of env-secrets-x86_64-macos.tar.gz
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: release/env-secrets-x86_64-macos.tar.gz
+          sbom-path: release/env-secrets-x86_64-macos.tar.gz.spdx.json
+      - name: Attest the SBOM of env-secrets-aarch64-macos.tar.gz
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: release/env-secrets-aarch64-macos.tar.gz
+          sbom-path: release/env-secrets-aarch64-macos.tar.gz.spdx.json
       - name: Import the signing key
         uses: crazy-max/ghaction-import-gpg@2dc316deee8e90f13e1a351ab510b4d5bc0c82cd # v7.0.0
         with:
