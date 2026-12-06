@@ -24,7 +24,8 @@ platform, and the `latest` pre-release has the newest build of `main`:
 | `env-secrets-x86_64-macos.tar.gz` | Intel macOS |
 | `env-secrets-aarch64-macos.tar.gz` | Apple silicon macOS |
 
-Each archive is flat: the `env-secrets` executable, the licenses and this README. To take the executable alone:
+Each archive is flat: the `env-secrets` executable, the licenses, this README and the changelog. To take the
+executable alone:
 
 ```sh
 curl -L https://github.com/nikarh/env-secrets/releases/latest/download/env-secrets-x86_64-linux-gnu.tar.gz | tar xz env-secrets

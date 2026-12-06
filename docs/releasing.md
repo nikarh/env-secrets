@@ -26,13 +26,13 @@ the newest file:
 | `env-secrets-aarch64-macos.tar.gz` | Apple silicon macOS |
 | `SHA256SUMS`, `SHA256SUMS.asc` | Checksums of all of the above and their detached GPG signature |
 
-Each archive is flat (no directory): the `env-secrets` executable (mode 0755), `LICENSE-MIT`, `LICENSE-APACHE` and
-the README, so `curl -L <url> | tar xz env-secrets` takes the executable alone. The Linux binaries are built with
-[cargo-zigbuild](https://github.com/rust-cross/cargo-zigbuild) against glibc 2.28 (`mise run build:linux <arch>`),
-whatever the runner's glibc, and [`scripts/check-glibc.sh`](../scripts/check-glibc.sh) fails the build if one needs a
-newer glibc symbol or links a library that isn't glibc's own; the macOS binaries are built natively. The archives are
-all made on Linux by [`scripts/archive.sh`](../scripts/archive.sh), with fixed owners, order and times and `gzip -n`,
-so the same binary gives the same archive.
+Each archive is flat (no directory): the `env-secrets` executable (mode 0755), `LICENSE-MIT`, `LICENSE-APACHE`,
+the README and `CHANGELOG.md`, so `curl -L <url> | tar xz env-secrets` takes the executable alone. The Linux binaries
+are built with [cargo-zigbuild](https://github.com/rust-cross/cargo-zigbuild) against glibc 2.28
+(`mise run build:linux <arch>`), whatever the runner's glibc, and [`scripts/check-glibc.sh`](../scripts/check-glibc.sh)
+fails the build if one needs a newer glibc symbol or links a library that isn't glibc's own; the macOS binaries are
+built natively. The archives are all made on Linux by [`scripts/archive.sh`](../scripts/archive.sh), with fixed
+owners, order and times and `gzip -n`, so the same binary gives the same archive.
 
 Dependabot's pull requests are merged by the **Auto-merge** workflow once every required check is green.
 
