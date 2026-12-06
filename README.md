@@ -19,8 +19,8 @@ platform, and the `latest` pre-release has the newest build of `main`:
 
 | File | Platform |
 | --- | --- |
-| `env-secrets-x86_64-linux-gnu.tar.gz` | x86_64 Linux, glibc 2.35 or newer (Ubuntu 22.04, Debian 12) |
-| `env-secrets-aarch64-linux-gnu.tar.gz` | aarch64 Linux, glibc 2.35 or newer |
+| `env-secrets-x86_64-linux-gnu.tar.gz` | x86_64 Linux, glibc 2.28 or newer (RHEL/Alma/Rocky 8, Debian 10, Ubuntu 18.10 and newer) |
+| `env-secrets-aarch64-linux-gnu.tar.gz` | aarch64 Linux, glibc 2.28 or newer |
 | `env-secrets-x86_64-macos.tar.gz` | Intel macOS |
 | `env-secrets-aarch64-macos.tar.gz` | Apple silicon macOS |
 
