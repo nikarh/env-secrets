@@ -48,6 +48,20 @@ tar -xzf "$name.tar.gz" env-secrets
 The signing key is "env-secrets releases", `1AB5D94D247B77FFB037A897437207ED84F21A21`. With Rust installed,
 `cargo install --git https://github.com/nikarh/env-secrets` builds it from source instead.
 
+### Verifying
+
+Every release file is built by the Publish workflow, which signs a
+[provenance attestation](https://docs.github.com/en/actions/concepts/security/artifact-attestations) of it (which
+workflow built it, from which commit) and one of its SBOM. The GitHub CLI checks them:
+
+```sh
+# Built from this repository by its workflow:
+gh attestation verify env-secrets-x86_64-linux-gnu.tar.gz --repo nikarh/env-secrets
+# The signed SBOM:
+gh attestation verify env-secrets-x86_64-linux-gnu.tar.gz --repo nikarh/env-secrets \
+  --predicate-type https://spdx.dev/Document/v2.3 --format json --jq '.[].verificationResult.statement.predicate'
+```
+
 ## Usage
 
 All secrets are grouped by a namespace. A namespace is an arbitrary string that by default is set to the name of the current working directory, and can be explicitly defined for each command.
