@@ -68,13 +68,13 @@ jobs:
         run: |
           rustup toolchain install
           rustup target add ${{ matrix.target }}
-      # The build:linux task installs zig and cargo-zigbuild (mise.toml).
+      # cargo-auditable embeds the list of crates in the binary, for `cargo audit bin` and SBOM scanners. The
+      # build:linux task installs zig and cargo-zigbuild itself (mise.toml).
       - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
-        if: matrix.linux
         with:
-          install: false
+          install_args: github:rust-secure-code/cargo-auditable
       # Also checks it links only glibc's libraries and needs no symbol newer than GLIBC_2.28
-      # (scripts/check-glibc.sh).
+      # (scripts/check-glibc.sh), and that it has its dependency list (scripts/check-auditable.sh).
       - name: Build (Linux, glibc 2.28)
         if: matrix.linux
         env:
@@ -84,7 +84,10 @@ jobs:
         if: ${{ !matrix.linux }}
         env:
           ENV_SECRETS_VERSION_SUFFIX: ${{ inputs.version-suffix }}
-        run: cargo build --locked --release --target ${{ matrix.target }}
+        run: |
+          set -euo pipefail
+          cargo auditable build --locked --release --target ${{ matrix.target }}
+          scripts/check-auditable.sh target/${{ matrix.target }}/release/env-secrets
       # Runs on its own architecture; the x86_64 macOS build runs under Rosetta.
       - name: Check it runs
         run: target/${{ matrix.target }}/release/env-secrets --version

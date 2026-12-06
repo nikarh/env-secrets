@@ -31,7 +31,10 @@ the README and `CHANGELOG.md`, so `curl -L <url> | tar xz env-secrets` takes the
 are built with [cargo-zigbuild](https://github.com/rust-cross/cargo-zigbuild) against glibc 2.28
 (`mise run build:linux <arch>`), whatever the runner's glibc, and [`scripts/check-glibc.sh`](../scripts/check-glibc.sh)
 fails the build if one needs a newer glibc symbol or links a library that isn't glibc's own; the macOS binaries are
-built natively. The archives are all made on Linux by [`scripts/archive.sh`](../scripts/archive.sh), with fixed
+built natively. Every build goes through [cargo-auditable](https://github.com/rust-secure-code/cargo-auditable), which
+embeds the list of crates it was built from in the executable (`cargo audit bin` and SBOM scanners such as Syft, Trivy
+and Grype read it), and [`scripts/check-auditable.sh`](../scripts/check-auditable.sh) fails the build if it is missing.
+The archives are all made on Linux by [`scripts/archive.sh`](../scripts/archive.sh), with fixed
 owners, order and times and `gzip -n`, so the same binary gives the same archive.
 
 Dependabot's pull requests are merged by the **Auto-merge** workflow once every required check is green.
