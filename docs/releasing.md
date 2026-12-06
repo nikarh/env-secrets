@@ -19,13 +19,16 @@ the newest file:
 
 | Asset | Contents |
 | --- | --- |
-| `env-secrets-x86_64-unknown-linux-gnu.tar.gz` | x86_64 Linux, glibc 2.35 or newer |
-| `env-secrets-aarch64-unknown-linux-gnu.tar.gz` | aarch64 Linux, glibc 2.35 or newer |
-| `env-secrets-x86_64-apple-darwin.tar.gz` | Intel macOS |
-| `env-secrets-aarch64-apple-darwin.tar.gz` | Apple silicon macOS |
+| `env-secrets-x86_64-linux-gnu.tar.gz` | x86_64 Linux, glibc 2.35 or newer (built on Ubuntu 22.04) |
+| `env-secrets-aarch64-linux-gnu.tar.gz` | aarch64 Linux, glibc 2.35 or newer (built on Ubuntu 22.04) |
+| `env-secrets-x86_64-macos.tar.gz` | Intel macOS |
+| `env-secrets-aarch64-macos.tar.gz` | Apple silicon macOS |
 | `SHA256SUMS`, `SHA256SUMS.asc` | Checksums of all of the above and their detached GPG signature |
 
-Each archive has the `env-secrets` binary, the README, the changelog and the licenses.
+Each archive is flat (no directory): the `env-secrets` executable (mode 0755), `LICENSE-MIT`, `LICENSE-APACHE` and
+the README, so `curl -L <url> | tar xz env-secrets` takes the executable alone. The binaries are built natively on
+each platform; the archives are all made on Linux by [`scripts/archive.sh`](../scripts/archive.sh), with fixed owners,
+order and times and `gzip -n`, so the same binary gives the same archive.
 
 Dependabot's pull requests are merged by the **Auto-merge** workflow once every required check is green.
 

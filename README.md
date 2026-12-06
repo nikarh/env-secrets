@@ -15,17 +15,31 @@ Sometimes one has to work on the development of services that are configured via
 ## Installation
 
 Every [release](https://github.com/nikarh/env-secrets/releases) has an archive with the binary for each supported
-platform, and the `latest` pre-release has the newest build of `main`. `SHA256SUMS.asc` signs the checksums of the
-files:
+platform, and the `latest` pre-release has the newest build of `main`:
+
+| File | Platform |
+| --- | --- |
+| `env-secrets-x86_64-linux-gnu.tar.gz` | x86_64 Linux, glibc 2.35 or newer (Ubuntu 22.04, Debian 12) |
+| `env-secrets-aarch64-linux-gnu.tar.gz` | aarch64 Linux, glibc 2.35 or newer |
+| `env-secrets-x86_64-macos.tar.gz` | Intel macOS |
+| `env-secrets-aarch64-macos.tar.gz` | Apple silicon macOS |
+
+Each archive is flat: the `env-secrets` executable, the licenses and this README. To take the executable alone:
 
 ```sh
-target=x86_64-unknown-linux-gnu # or aarch64-unknown-linux-gnu, x86_64-apple-darwin, aarch64-apple-darwin
+curl -L https://github.com/nikarh/env-secrets/releases/latest/download/env-secrets-x86_64-linux-gnu.tar.gz | tar xz env-secrets
+```
+
+`SHA256SUMS.asc` signs the checksums of the files. To check them first:
+
+```sh
+name=env-secrets-x86_64-linux-gnu # or env-secrets-aarch64-linux-gnu, env-secrets-x86_64-macos, env-secrets-aarch64-macos
 base=https://github.com/nikarh/env-secrets/releases/latest/download
-curl -fL -O "$base/env-secrets-$target.tar.gz" -O "$base/SHA256SUMS" -O "$base/SHA256SUMS.asc"
+curl -fL -O "$base/$name.tar.gz" -O "$base/SHA256SUMS" -O "$base/SHA256SUMS.asc"
 curl -fL https://raw.githubusercontent.com/nikarh/env-secrets/main/docs/signing-key.asc | gpg --import
 gpg --verify SHA256SUMS.asc SHA256SUMS
-grep " env-secrets-$target.tar.gz$" SHA256SUMS | shasum -a 256 --check # or sha256sum --check
-tar -xzf "env-secrets-$target.tar.gz" env-secrets
+grep " $name.tar.gz$" SHA256SUMS | shasum -a 256 --check # or sha256sum --check
+tar -xzf "$name.tar.gz" env-secrets
 ```
 
 The signing key is "env-secrets releases", `1AB5D94D247B77FFB037A897437207ED84F21A21`. With Rust installed,
