@@ -19,7 +19,7 @@ platform, and the `latest` pre-release has the newest build of `main`. `SHA256SU
 files:
 
 ```sh
-target=x86_64-unknown-linux-musl # or aarch64-unknown-linux-musl, x86_64-apple-darwin, aarch64-apple-darwin, ...
+target=x86_64-unknown-linux-gnu # or aarch64-unknown-linux-gnu, x86_64-apple-darwin, aarch64-apple-darwin
 base=https://github.com/nikarh/env-secrets/releases/latest/download
 curl -fL -O "$base/env-secrets-$target.tar.gz" -O "$base/SHA256SUMS" -O "$base/SHA256SUMS.asc"
 curl -fL https://raw.githubusercontent.com/nikarh/env-secrets/main/docs/signing-key.asc | gpg --import

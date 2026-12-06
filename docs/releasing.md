@@ -21,8 +21,6 @@ the newest file:
 | --- | --- |
 | `env-secrets-x86_64-unknown-linux-gnu.tar.gz` | x86_64 Linux, glibc 2.35 or newer |
 | `env-secrets-aarch64-unknown-linux-gnu.tar.gz` | aarch64 Linux, glibc 2.35 or newer |
-| `env-secrets-x86_64-unknown-linux-musl.tar.gz` | x86_64 Linux, static |
-| `env-secrets-aarch64-unknown-linux-musl.tar.gz` | aarch64 Linux, static |
 | `env-secrets-x86_64-apple-darwin.tar.gz` | Intel macOS |
 | `env-secrets-aarch64-apple-darwin.tar.gz` | Apple silicon macOS |
 | `SHA256SUMS`, `SHA256SUMS.asc` | Checksums of all of the above and their detached GPG signature |
