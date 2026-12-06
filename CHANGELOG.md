@@ -7,51 +7,51 @@ All notable changes to this project are documented in this file. The format is b
 
 ### Fixes
 
-- **deps:** Bump ctutils, ignore unmaintained zbus crates
-- **deps:** Update the Rust dependencies, drop yanked pin-project-lite sha2
+- **deps:** Bump ctutils, ignore unmaintained zbus crates by @nikarh
+- **deps:** Update the Rust dependencies, drop yanked pin-project-lite sha2 by @nikarh
 
 ## [0.0.7] - 2026-10-14
 
 ### Fixes
 
-- Clippy and updated deps
-- Build on macOS, explain missing Secret Service on Linux
+- Clippy and updated deps by @nikarh
+- Build on macOS, explain missing Secret Service on Linux by @nikarh
 
 ### Documentation
 
-- Fixed the CI badge
+- Fixed the CI badge by @nikarh
 
 ## [0.0.6] - 2024-05-06
 
 ### Features
 
-- Added --version flag
+- Added --version flag by @nikarh
 
 ### Fixes
 
-- Updated README and added escapes to ns export (#10)
+- Updated README and added escapes to ns export (#10) by @nikarh in #10
 
 ## [0.0.5] - 2024-04-29
 
 ### Features
 
-- Added run command, made keys in env command optional (#8)
+- Added run command, made keys in env command optional (#8) by @nikarh in #8
 
 ## [0.0.4] - 2024-04-28
 
 ### Features
 
-- Added macos implementation (#6)
+- Added macos implementation (#6) by @nikarh in #6
 
 ### Fixes
 
-- Don't unlock when no secrets are found
+- Don't unlock when no secrets are found by @nikarh
 
 ## [0.0.2] - 2024-04-28
 
 ### Features
 
-- Implemented initial CLI methods for linux
+- Implemented initial CLI methods for linux by @nikarh
 
 [0.0.8]: https://github.com/nikarh/env-secrets/compare/v0.0.7..v0.0.8
 [0.0.7]: https://github.com/nikarh/env-secrets/compare/v0.0.6..v0.0.7
