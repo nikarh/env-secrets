@@ -31,6 +31,8 @@ executable alone:
 curl -L https://github.com/nikarh/env-secrets/releases/latest/download/env-secrets-x86_64-linux-gnu.tar.gz | tar xz env-secrets
 ```
 
+Next to each archive is its SBOM, `<archive>.spdx.json` (SPDX), which lists the crates the executable is built from;
+the executable carries the same list itself, which `cargo audit bin` reads.
 `SHA256SUMS.asc` signs the checksums of the files. To check them first:
 
 ```sh

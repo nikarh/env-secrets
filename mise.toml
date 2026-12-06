@@ -4,6 +4,8 @@ git-cliff = "2.14.2"
 cargo-deny = "0.20.2"
 # Embeds the list of crates in the release binaries, for `cargo audit bin` and SBOM scanners.
 "github:rust-secure-code/cargo-auditable" = "0.7.8"
+# The SBOMs (SPDX) of the release archives.
+syft = "1.57.2"
 
 [tasks.fmt]
 description = "Format the code"

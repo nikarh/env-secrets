@@ -6,8 +6,8 @@
    version in `Cargo.toml`, regenerates `CHANGELOG.md` with git-cliff from the conventional commits, and opens a pull
    request titled `Release vX.Y.Z` with the release notes as its body.
 2. Review and merge it. The **Release** workflow tags the merge commit and creates the GitHub release with the notes.
-3. The **Publish** workflow builds the binary for each target, writes `SHA256SUMS` and its GPG signature, and uploads
-   everything to the release.
+3. The **Publish** workflow builds the binary for each target, archives each with its SBOM, writes `SHA256SUMS` and
+   its GPG signature, and uploads everything to the release.
 
 Every push to `main` also updates the `latest` pre-release (the **Latest** workflow): the tag moves to the new
 commit, the notes list the unreleased changes, and Publish uploads the same files, signed the same way, with the
@@ -24,6 +24,7 @@ the newest file:
 | `env-secrets-aarch64-linux-gnu.tar.gz` | aarch64 Linux, glibc 2.28 or newer |
 | `env-secrets-x86_64-macos.tar.gz` | Intel macOS |
 | `env-secrets-aarch64-macos.tar.gz` | Apple silicon macOS |
+| `env-secrets-<platform>.tar.gz.spdx.json` | The SBOM of each archive (SPDX 2.3 JSON, by Syft): the crates its executable is built from |
 | `SHA256SUMS`, `SHA256SUMS.asc` | Checksums of all of the above and their detached GPG signature |
 
 Each archive is flat (no directory): the `env-secrets` executable (mode 0755), `LICENSE-MIT`, `LICENSE-APACHE`,
@@ -35,7 +36,8 @@ built natively. Every build goes through [cargo-auditable](https://github.com/ru
 embeds the list of crates it was built from in the executable (`cargo audit bin` and SBOM scanners such as Syft, Trivy
 and Grype read it), and [`scripts/check-auditable.sh`](../scripts/check-auditable.sh) fails the build if it is missing.
 The archives are all made on Linux by [`scripts/archive.sh`](../scripts/archive.sh), with fixed
-owners, order and times and `gzip -n`, so the same binary gives the same archive.
+owners, order and times and `gzip -n`, so the same binary gives the same archive, and each with its SBOM by
+[Syft](https://github.com/anchore/syft) (which has a timestamp and a random namespace, so it differs every time).
 
 Dependabot's pull requests are merged by the **Auto-merge** workflow once every required check is green.
 

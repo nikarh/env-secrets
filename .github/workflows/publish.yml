@@ -113,7 +113,12 @@ jobs:
         with:
           pattern: bin-*
           path: bin
-      # env-secrets-<platform>.tar.gz for each build, from bin/bin-<platform>/env-secrets.
+      # Syft, for the archives' SBOMs.
+      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+        with:
+          install_args: syft
+      # env-secrets-<platform>.tar.gz for each build, from bin/bin-<platform>/env-secrets, and its SBOM,
+      # env-secrets-<platform>.tar.gz.spdx.json.
       - name: Archive
         run: |
           set -euo pipefail
@@ -121,7 +126,7 @@ jobs:
             scripts/archive.sh "${dir#bin/bin-}" "$dir/env-secrets"
           done
           mkdir release
-          mv out/*.tar.gz release/
+          mv out/*.tar.gz out/*.tar.gz.spdx.json release/
       - name: Import the signing key
         uses: crazy-max/ghaction-import-gpg@2dc316deee8e90f13e1a351ab510b4d5bc0c82cd # v7.0.0
         with:
