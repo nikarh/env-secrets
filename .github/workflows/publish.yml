@@ -70,7 +70,7 @@ jobs:
           rustup target add ${{ matrix.target }}
       # cargo-auditable embeds the list of crates in the binary, for `cargo audit bin` and SBOM scanners. The
       # build:linux task installs zig and cargo-zigbuild itself (mise.toml).
-      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
         with:
           install_args: github:rust-secure-code/cargo-auditable
       # Also checks it links only glibc's libraries and needs no symbol newer than GLIBC_2.28
@@ -119,7 +119,7 @@ jobs:
           pattern: bin-*
           path: bin
       # Syft, for the archives' SBOMs.
-      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
         with:
           install_args: syft
       # env-secrets-<platform>.tar.gz for each build, from bin/bin-<platform>/env-secrets, and its SBOM,
@@ -159,7 +159,7 @@ jobs:
           subject-path: release/env-secrets-aarch64-macos.tar.gz
           sbom-path: release/env-secrets-aarch64-macos.tar.gz.spdx.json
       - name: Import the signing key
-        uses: crazy-max/ghaction-import-gpg@2dc316deee8e90f13e1a351ab510b4d5bc0c82cd # v7.0.0
+        uses: crazy-max/ghaction-import-gpg@a5df6135843fedd691afbe38f541d68ee155b7fb # v7.1.0
         with:
           gpg_private_key: ${{ secrets.GPG_PRIVATE_KEY }}
           passphrase: ${{ secrets.GPG_PASSPHRASE }}
